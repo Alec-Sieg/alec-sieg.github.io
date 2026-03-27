@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
     :root {
       --bg: #0d0f14;
       --surface: #13161d;
@@ -18,9 +18,9 @@
       --muted: #6b7280;
       --card: #161923;
     }
-
+ 
     html { scroll-behavior: smooth; }
-
+ 
     body {
       background: var(--bg);
       color: var(--text);
@@ -29,7 +29,7 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
-
+ 
     /* NOISE TEXTURE OVERLAY */
     body::before {
       content: '';
@@ -40,7 +40,7 @@
       z-index: 0;
       opacity: 0.4;
     }
-
+ 
     /* GLOW ORB */
     .orb {
       position: fixed;
@@ -64,7 +64,7 @@
       pointer-events: none;
       z-index: 0;
     }
-
+ 
     /* NAV */
     nav {
       position: fixed;
@@ -105,7 +105,7 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--accent); }
-
+ 
     /* HERO */
     .hero {
       min-height: 100vh;
@@ -118,7 +118,7 @@
       margin: 0 auto;
     }
     .hero-content { max-width: 780px; }
-
+ 
     .hero-tag {
       font-family: 'DM Mono', monospace;
       font-size: 0.78rem;
@@ -137,7 +137,7 @@
       vertical-align: middle;
       margin-right: 0.75rem;
     }
-
+ 
     h1 {
       font-family: 'DM Serif Display', serif;
       font-size: clamp(3rem, 7vw, 6rem);
@@ -151,7 +151,7 @@
       font-style: italic;
       color: var(--accent);
     }
-
+ 
     .hero-sub {
       font-size: 1.1rem;
       color: var(--muted);
@@ -160,7 +160,7 @@
       opacity: 0;
       animation: fadeUp 0.7s ease forwards 0.5s;
     }
-
+ 
     .hero-cta {
       display: flex;
       gap: 1rem;
@@ -199,7 +199,7 @@
       color: var(--accent);
       transform: translateY(-2px);
     }
-
+ 
     /* SCROLL INDICATOR */
     .scroll-hint {
       position: absolute;
@@ -235,7 +235,7 @@
       0% { left: -100%; }
       100% { left: 100%; }
     }
-
+ 
     /* SECTIONS */
     section {
       position: relative;
@@ -244,7 +244,7 @@
       margin: 0 auto;
       padding: 6rem 3rem;
     }
-
+ 
     .section-label {
       font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
@@ -263,7 +263,7 @@
       height: 1px;
       background: var(--accent);
     }
-
+ 
     h2 {
       font-family: 'DM Serif Display', serif;
       font-size: clamp(2rem, 4vw, 3rem);
@@ -271,7 +271,7 @@
       margin-bottom: 3rem;
       line-height: 1.15;
     }
-
+ 
     /* ABOUT */
     .about-grid {
       display: grid;
@@ -285,7 +285,7 @@
       font-size: 1rem;
     }
     .about-text p strong { color: var(--text); font-weight: 500; }
-
+ 
     .skills-list {
       display: flex;
       flex-direction: column;
@@ -314,7 +314,7 @@
       font-size: 0.82rem;
       color: var(--text);
     }
-
+ 
     /* ENHANCEMENTS */
     .enhancements-grid {
       display: grid;
@@ -344,7 +344,7 @@
       transform: translateY(-4px);
     }
     .enhancement-card:hover::before { opacity: 1; }
-
+ 
     .card-num {
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
@@ -378,7 +378,7 @@
       border-radius: 3px;
       letter-spacing: 0.05em;
     }
-
+ 
     /* CODE REVIEW */
     .code-review-block {
       background: var(--card);
@@ -432,7 +432,7 @@
       color: var(--muted);
       letter-spacing: 0.08em;
     }
-
+ 
     /* ARTIFACTS */
     .artifact-list {
       display: flex;
@@ -481,7 +481,17 @@
       color: var(--accent);
       transform: translateX(3px);
     }
-
+    .artifact-item.coming-soon {
+      opacity: 0.45;
+      cursor: default;
+      pointer-events: none;
+    }
+    .artifact-item.coming-soon em {
+      color: var(--accent);
+      font-style: normal;
+      font-size: 0.75rem;
+    }
+ 
     /* CONTACT */
     .contact-block {
       text-align: center;
@@ -500,7 +510,7 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-
+ 
     /* FOOTER */
     footer {
       text-align: center;
@@ -513,7 +523,7 @@
       position: relative;
       z-index: 1;
     }
-
+ 
     /* DIVIDER */
     .divider {
       width: 100%;
@@ -522,13 +532,13 @@
       max-width: 1200px;
       margin: 0 auto;
     }
-
+ 
     /* ANIMATIONS */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
+ 
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -538,7 +548,7 @@
       opacity: 1;
       transform: translateY(0);
     }
-
+ 
     /* RESPONSIVE */
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -553,10 +563,10 @@
   </style>
 </head>
 <body>
-
+ 
   <div class="orb"></div>
   <div class="orb2"></div>
-
+ 
   <!-- NAV -->
   <nav id="nav">
     <div class="nav-logo">alec-sieg.github.io</div>
@@ -568,7 +578,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-
+ 
   <!-- HERO -->
   <div style="position:relative; z-index:1;">
     <div class="hero">
@@ -591,9 +601,9 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="divider"></div>
-
+ 
   <!-- ABOUT -->
   <section id="about">
     <div class="section-label">01 &mdash; About</div>
@@ -628,9 +638,9 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="divider"></div>
-
+ 
   <!-- ENHANCEMENTS -->
   <section id="enhancements">
     <div class="section-label">02 &mdash; Enhancements</div>
@@ -684,9 +694,9 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="divider"></div>
-
+ 
   <!-- CODE REVIEW -->
   <section id="review">
     <div class="section-label">03 &mdash; Code Review</div>
@@ -705,7 +715,7 @@
           Topics covered: existing functionality &bull; code analysis &bull; security gaps &bull; enhancement plan
         </p>
       </div>
-      <a href="#" class="video-placeholder" title="Code Review Video">
+      <a href="#" class="video-placeholder" title="Code Review Video — Coming Soon">
         <div class="play-icon">
           <svg width="14" height="16" viewBox="0 0 14 16" fill="#0d0f14">
             <path d="M0 0L14 8L0 16V0Z"/>
@@ -715,15 +725,15 @@
       </a>
     </div>
   </section>
-
+ 
   <div class="divider"></div>
-
+ 
   <!-- ARTIFACTS -->
   <section id="artifacts">
     <div class="section-label">04 &mdash; Artifacts</div>
     <h2>Project Files &amp;<br/>Source Code</h2>
     <div class="artifact-list reveal">
-      <a href="#" class="artifact-item">
+      <a href="https://github.com/Alec-Sieg/CS-360-Mobile-Architect-Programming" target="_blank" class="artifact-item">
         <span class="artifact-icon">ORIG</span>
         <div>
           <div class="artifact-name">WeightTracker — Original Android App</div>
@@ -731,51 +741,51 @@
         </div>
         <span class="artifact-arrow">→</span>
       </a>
-      <a href="#" class="artifact-item">
+      <a href="#" class="artifact-item coming-soon">
         <span class="artifact-icon">E-01</span>
         <div>
           <div class="artifact-name">Enhancement 1 — Software Design &amp; Engineering</div>
-          <div class="artifact-sub">Node.js / Express &bull; MVC Architecture &bull; REST API</div>
+          <div class="artifact-sub">Node.js / Express &bull; MVC Architecture &bull; REST API &bull; <em>Coming Soon</em></div>
         </div>
         <span class="artifact-arrow">→</span>
       </a>
-      <a href="#" class="artifact-item">
+      <a href="#" class="artifact-item coming-soon">
         <span class="artifact-icon">E-02</span>
         <div>
           <div class="artifact-name">Enhancement 2 — Algorithms &amp; Data Structures</div>
-          <div class="artifact-sub">Moving Average &bull; Goal Projection &bull; Sorting</div>
+          <div class="artifact-sub">Moving Average &bull; Goal Projection &bull; Sorting &bull; <em>Coming Soon</em></div>
         </div>
         <span class="artifact-arrow">→</span>
       </a>
-      <a href="#" class="artifact-item">
+      <a href="#" class="artifact-item coming-soon">
         <span class="artifact-icon">E-03</span>
         <div>
           <div class="artifact-name">Enhancement 3 — Databases</div>
-          <div class="artifact-sub">MongoDB &bull; Mongoose &bull; bcrypt &bull; Indexing</div>
+          <div class="artifact-sub">MongoDB &bull; Mongoose &bull; bcrypt &bull; Indexing &bull; <em>Coming Soon</em></div>
         </div>
         <span class="artifact-arrow">→</span>
       </a>
-      <a href="#" class="artifact-item">
+      <a href="#" class="artifact-item coming-soon">
         <span class="artifact-icon">NARR</span>
         <div>
           <div class="artifact-name">Enhancement Narratives</div>
-          <div class="artifact-sub">Written reflections for each enhancement category</div>
+          <div class="artifact-sub">Written reflections for each enhancement category &bull; <em>Coming Soon</em></div>
         </div>
         <span class="artifact-arrow">→</span>
       </a>
-      <a href="#" class="artifact-item">
+      <a href="#" class="artifact-item coming-soon">
         <span class="artifact-icon">SELF</span>
         <div>
           <div class="artifact-name">Professional Self-Assessment</div>
-          <div class="artifact-sub">Program reflection &bull; Career goals &bull; Skills summary</div>
+          <div class="artifact-sub">Program reflection &bull; Career goals &bull; Skills summary &bull; <em>Coming Soon</em></div>
         </div>
         <span class="artifact-arrow">→</span>
       </a>
     </div>
   </section>
-
+ 
   <div class="divider"></div>
-
+ 
   <!-- CONTACT -->
   <div class="contact-block" id="contact">
     <div class="section-label" style="justify-content:center;">05 &mdash; Contact</div>
@@ -783,33 +793,26 @@
     <p>Feel free to reach out regarding opportunities, feedback, or collaboration.</p>
     <div class="contact-links">
       <a href="https://github.com/Alec-Sieg" class="btn btn-primary" target="_blank">GitHub Profile</a>
-      <a href="mailto:your.email@example.com" class="btn btn-ghost">Email Me</a>
+      <a href="/cdn-cgi/l/email-protection#166f79636438737b777f7a56736e777b667a733875797b" class="btn btn-ghost">Email Me</a>
     </div>
   </div>
-
+ 
   <!-- FOOTER -->
   <footer>
     &copy; 2026 Alec Sieg &mdash; CS 499 Computer Science Capstone &mdash; Southern New Hampshire University
   </footer>
-
-  <script>
+ 
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     // Nav scroll effect
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 40);
     });
-
+ 
     // Scroll reveal
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
           setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
+          observ
