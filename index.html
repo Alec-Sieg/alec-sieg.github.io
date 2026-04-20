@@ -715,7 +715,7 @@
           Topics covered: existing functionality &bull; code analysis &bull; security gaps &bull; enhancement plan
         </p>
       </div>
-      <a href="#" class="video-placeholder" title="Code Review Video — Coming Soon">
+      <a href="https://drive.google.com/drive/u/1/folders/1-Ib6dTZzsEwCHjISUwsaDJD2zPvWGdsJ" target="_blank" class="video-placeholder" title="Code Review Video on Google Drive">
         <div class="play-icon">
           <svg width="14" height="16" viewBox="0 0 14 16" fill="#0d0f14">
             <path d="M0 0L14 8L0 16V0Z"/>
@@ -815,4 +815,11 @@
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
           setTimeout(() => entry.target.classList.add('visible'), i * 80);
-          observ
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
